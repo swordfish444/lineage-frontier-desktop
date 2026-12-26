@@ -1,0 +1,18 @@
+#!/bin/sh
+# Git provides one line per updated ref. Never validate a different checkout.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+if [ "$#" -gt 0 ]; then
+  check=false
+  while read -r ref oid dest previous; do
+    case "$oid" in *[!0]*) ;; *) continue ;; esac
+    if [ "$(git rev-parse "$oid^{commit}")" != "$(git rev-parse HEAD)" ]; then
+      echo "Push one checked-out revision at a time." >&2
+      exit 1
+    fi
+    check=true
+  done
+  "$check" || exit 0
+fi
+git diff --quiet HEAD -- || { echo "Commit or set aside tracked changes before pushing." >&2; exit 1; }
+node --check windows-check.mjs

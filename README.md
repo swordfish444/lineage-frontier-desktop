@@ -27,3 +27,7 @@ Sign in with Google from the app: it opens your web browser, and after you sign 
 same account characters as on the web.
 
 Questions or problems: support@lineage-frontier.com
+
+## Local push checks
+
+Run `git config --local core.hooksPath .githooks` once in each clone. Run `.githooks/pre-push` to check a clean committed checkout by hand. Checks run on the pushing machine. Node checks the Windows test harness syntax. The interactive Windows installation and update test still requires a Windows machine after release. It is never launched by a push.
